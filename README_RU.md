@@ -19,18 +19,21 @@
 ## Как работает Agent Relay
 
 ```mermaid
-flowchart LR
-    Goal["Задача и критерии приёмки"] --> C["Координатор"]
-    C --> A["Архитектор"]
-    A --> D["Разработчик"]
-    D --> T["Тестировщик"]
-    T --> R["Ревьюер"]
-    R --> M["Release Manager"]
-    M --> H["Одобрение человеком"]
-    H -->|Одобрено| S["Релиз / слияние"]
-    T -.->|Проверки не пройдены| D
-    R -.->|Нужны правки| D
-    H -.->|Вернуть на доработку| C
+flowchart TB
+    subgraph PLAN["Планирование"]
+        direction LR
+        Goal["Задача и критерии"] --> C["Координатор"] --> A["Архитектор"]
+    end
+    subgraph BUILD["Разработка и проверка"]
+        direction LR
+        D["Разработчик"] --> T["Тестировщик"] --> R["Ревьюер"]
+    end
+    subgraph RELEASE["Решение о релизе"]
+        direction LR
+        M["Release Manager"] --> H["Одобрение человеком"] --> S["Слияние / релиз"]
+    end
+    PLAN --> BUILD --> RELEASE
+    RELEASE -.->|Нужны изменения| PLAN
     classDef c fill:#163b35,stroke:#57dfbc,color:#ffffff
     classDef a fill:#172d47,stroke:#85b4ff,color:#ffffff
     classDef d fill:#302342,stroke:#c7a6ff,color:#ffffff

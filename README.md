@@ -19,18 +19,21 @@ As software development moves toward teams of AI agents, the challenge is no lon
 ## The workflow
 
 ```mermaid
-flowchart LR
-    Goal["Task & acceptance criteria"] --> C["Coordinator"]
-    C --> A["Architect"]
-    A --> D["Developer"]
-    D --> T["Tester"]
-    T --> R["Reviewer"]
-    R --> M["Release Manager"]
-    M --> H["Human approval"]
-    H -->|Approved| S["Release / merge"]
-    T -.->|Checks fail| D
-    R -.->|Changes needed| D
-    H -.->|Return for changes| C
+flowchart TB
+    subgraph PLAN["Plan"]
+        direction LR
+        Goal["Task & criteria"] --> C["Coordinator"] --> A["Architect"]
+    end
+    subgraph BUILD["Build & verify"]
+        direction LR
+        D["Developer"] --> T["Tester"] --> R["Reviewer"]
+    end
+    subgraph RELEASE["Release decision"]
+        direction LR
+        M["Release Manager"] --> H["Human approval"] --> S["Merge / release"]
+    end
+    PLAN --> BUILD --> RELEASE
+    RELEASE -.->|Revision needed| PLAN
     classDef c fill:#163b35,stroke:#57dfbc,color:#ffffff
     classDef a fill:#172d47,stroke:#85b4ff,color:#ffffff
     classDef d fill:#302342,stroke:#c7a6ff,color:#ffffff
