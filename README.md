@@ -26,7 +26,7 @@ The first specialization targets Android Studio on Windows, Kotlin and Jetpack C
 
 ## The workflow
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-flow-en.gif" width="740" alt="Task → coordinator → architect → developer → tester → reviewer → release manager → merge after human approval." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-flow-en.gif" width="740" alt="Task → coordinator → architect → developer → tester → reviewer → release manager → merge after human approval." /></p>
 
 The coordinator selects an appropriate route, specialized agents exchange task context, and independent checks provide evidence for release decisions. Parallel work is possible when dependencies allow it.
 
@@ -65,7 +65,7 @@ Agent Relay separates a role from its execution backend. A common adapter contra
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-providers-en.png" width="740" alt="Core, role profiles and a shared adapter contract; Codex, Claude Code, local or hosted AI and other providers." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-providers-en.png" width="740" alt="Core, role profiles and a shared adapter contract; Codex, Claude Code, local or hosted AI and other providers." /></p>
 
 
 <details>
@@ -92,7 +92,7 @@ The main workstation runs tasks in Android Studio. A second computer opens the A
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-remote-en.png" width="740" alt="Main PC with Android Studio, agents, Git and local approval; second PC with browser dashboard over LAN." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-remote-en.png" width="740" alt="Main PC with Android Studio, agents, Git and local approval; second PC with browser dashboard over LAN." /></p>
 
 
 <details>
@@ -218,13 +218,13 @@ Explore the functional areas of Agent Relay. Expand any topic to see scenarios a
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-context-en.gif" width="740" alt="Versioned context handoffs; a failure leads to a checkpoint, reconciliation and explicit owner decision to resume or report." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-context-en.gif" width="740" alt="Versioned context handoffs; a failure leads to a checkpoint, reconciliation and explicit owner decision to resume or report." /></p>
 
 ### From UI feedback to a verified screen
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-visual-en.png" width="740" alt="Reference, implementation, candidate screenshot, visual acceptance; feedback returns to rework and accepted UI still requires QA, review, and MR decision." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-visual-en.png" width="740" alt="Reference, implementation, candidate screenshot, visual acceptance; feedback returns to rework and accepted UI still requires QA, review, and MR decision." /></p>
 
 ### Release gates
 
@@ -232,7 +232,7 @@ A convincing model response is not a successful check. Merge eligibility must re
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-gates-en.png" width="740" alt="Candidate version, mandatory tests, independent review, CI and UI, manual approval, version recheck and merge. Blockers return the task for rework." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-gates-en.png" width="740" alt="Candidate version, mandatory tests, independent review, CI and UI, manual approval, version recheck and merge. Blockers return the task for rework." /></p>
 
 ## Roadmap
 

@@ -26,7 +26,7 @@
 
 ## Как работает Agent Relay
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-flow-ru.gif" width="740" alt="Маршрут: задача → координатор → архитектор → разработчик → тестировщик → ревьюер → Release Manager → слияние после одобрения человека." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-flow-ru.gif" width="740" alt="Маршрут: задача → координатор → архитектор → разработчик → тестировщик → ревьюер → Release Manager → слияние после одобрения человека." /></p>
 
 Координатор подбирает маршрут, специализированные агенты обмениваются контекстом, а независимые проверки становятся основанием для решения о релизе. Если зависимости позволяют, этапы могут идти параллельно.
 
@@ -65,7 +65,7 @@ Agent Relay отделяет роль от способа исполнения. 
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-providers-ru.png" width="740" alt="Ядро, профили ролей и единый контракт адаптеров; Codex, Claude Code, локальный или серверный ИИ и другие провайдеры." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-providers-ru.png" width="740" alt="Ядро, профили ролей и единый контракт адаптеров; Codex, Claude Code, локальный или серверный ИИ и другие провайдеры." /></p>
 
 
 <details>
@@ -92,7 +92,7 @@ Agent Relay отделяет роль от способа исполнения. 
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-remote-ru.png" width="740" alt="Рабочий ПК с Android Studio, агентами, Git и локальным апрувом; второй ПК с браузерной панелью через локальную сеть." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-remote-ru.png" width="740" alt="Рабочий ПК с Android Studio, агентами, Git и локальным апрувом; второй ПК с браузерной панелью через локальную сеть." /></p>
 
 
 <details>
@@ -218,13 +218,13 @@ Agent Relay отделяет роль от способа исполнения. 
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-context-ru.gif" width="740" alt="Контекст передаётся по версии; при сбое создаётся контрольная точка, затем сверка и явное решение владельца о продолжении или отчёте." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-context-ru.gif" width="740" alt="Контекст передаётся по версии; при сбое создаётся контрольная точка, затем сверка и явное решение владельца о продолжении или отчёте." /></p>
 
 ### От замечания к проверенному экрану
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-visual-ru.png" width="740" alt="Референс, реализация, кадр кандидата, визуальная приёмка; замечания возвращаются на доработку; после приёмки нужны QA, ревью и решение MR." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-visual-ru.png" width="740" alt="Референс, реализация, кадр кандидата, визуальная приёмка; замечания возвращаются на доработку; после приёмки нужны QA, ревью и решение MR." /></p>
 
 ### Допуск к слиянию
 
@@ -232,7 +232,7 @@ Agent Relay отделяет роль от способа исполнения. 
 
 
 
-<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/34cc78a07d8f6f1abe540662c1b4cf68bdd91638/relay-gates-ru.png" width="740" alt="Версия кандидата, обязательные тесты, независимое ревью, CI и UI, ручное одобрение, повторная сверка и слияние. Блокировки возвращают задачу на доработку." /></p>
+<p align="center"><img src="https://github.com/Gaileks/agent-relay/raw/4bbb6b5b495d8fdd9863a04c1b33cd4c2a2c7860/relay-gates-ru.png" width="740" alt="Версия кандидата, обязательные тесты, независимое ревью, CI и UI, ручное одобрение, повторная сверка и слияние. Блокировки возвращают задачу на доработку." /></p>
 
 ## План развития
 
