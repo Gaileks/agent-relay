@@ -271,6 +271,30 @@ The incremental roadmap is designed to validate each capability on a real Androi
 | Checks and review scattered across windows | One version-bound evidence workflow |
 | Limited visibility into agent activity | Team map, queue, progress, and decisions in one dashboard |
 
+### What changes in a developer's day-to-day work
+
+**More time for engineering.** Instead of manually copying prompts, finding the right chat, and explaining completed work to the next agent, the developer defines a task and acceptance criteria once. The coordinator distributes work, while roles pass results with their relevant context.
+
+**A shorter path from idea to verified solution.** Architecture analysis, test-case preparation, and other independent stages can run in parallel. A small fix does not require the entire team; a complex feature receives the roles it needs. This is designed to reduce waiting and avoid unnecessary agent runs.
+
+**Less risk of hidden defects.** An implementation agent does not replace independent verification of its own code. The tester and reviewer work against an exact candidate version; test results, CI, review findings, and visual acceptance help identify issues earlier, before merging.
+
+**Less dependence on a single AI client.** Independent role profiles allow the developer to select tools according to task, quality, availability, and budget. A model change or interrupted session does not have to mean restarting analysis: preserved decisions, changes, and reports support controlled resumption. Alternative provider connectivity is part of the planned architecture.
+
+**Visible progress while the developer focuses elsewhere.** One dashboard shows active roles, the queue, blockers, resource usage, and decisions awaiting human input. A second-PC browser dashboard is designed to expose progress without switching away from the IDE. Critical changes remain under developer control.
+
+### Example: from task to merge request
+
+Imagine adding a favorites screen to an Android app. The developer specifies requirements and acceptance criteria. The coordinator routes the task; the architect prepares a plan, the tester defines scenarios in advance, and the implementation agent builds the screen and data integration. Mandatory checks and independent review follow. If issues appear, the task returns with precise context, and the corrected candidate is verified again. The developer receives a package of changes and evidence to make the merge decision personally.
+
+### Value for the team and product
+
+- **Shorter feedback loops:** fewer gaps between implementation, testing, and review.
+- **Predictability:** a single task history makes it easier to understand what is ready, what is blocked, and why.
+- **Repeatable engineering practices:** roles, routes, skills, and check criteria can be reused across tasks.
+- **Resource management:** match team size and model profiles to the assignment, monitor available usage data, and adjust budgets when needed.
+- **Preserved accountability:** engineers own requirements and critical decisions; agents help execute the work without replacing engineering judgment.
+
 **Agent Relay aims to shorten feedback loops, reduce coordination overhead, and make AI-assisted engineering more predictable.** Humans define engineering goals and make critical decisions; the system helps organize execution. Effectiveness will be evaluated on comparable tasks by developer time, manual operations, code quality, and resource usage. Unverified performance targets are not presented as achieved results.
 
 ---
