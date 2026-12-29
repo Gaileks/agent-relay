@@ -26,39 +26,7 @@ The first specialization targets Android Studio on Windows, Kotlin and Jetpack C
 
 ## The workflow
 
-```mermaid
-flowchart TB
-    subgraph PLAN["Plan"]
-        direction LR
-        Goal["Task & criteria"] --> C["Coordinator"] --> A["Architect"]
-    end
-    subgraph BUILD["Build & verify"]
-        direction LR
-        D["Developer"] --> T["Tester"] --> R["Reviewer"]
-    end
-    subgraph RELEASE["Release decision"]
-        direction LR
-        M["Release Manager"] --> H["Human approval"] --> S["Merge / release"]
-    end
-    PLAN --> BUILD --> RELEASE
-    classDef c fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef a fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef d fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef t fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef r fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef m fill:#403421,stroke:#ffd27b,color:#ffffff
-    classDef h fill:#25364c,stroke:#a8c9ff,color:#ffffff
-    class C,S c
-    class A a
-    class D d
-    class T t
-    class R r
-    class M m
-    class Goal,H h
-    style PLAN fill:#edf6f1,stroke:#57dfbc,color:#15352e
-    style BUILD fill:#edf2fa,stroke:#85b4ff,color:#172d47
-    style RELEASE fill:#fff5e2,stroke:#ffd27b,color:#403421
-```
+<p align="center"><img src="relay-flow-en.gif" width="740" alt="Task → coordinator → architect → developer → tester → reviewer → release manager → merge after human approval." /></p>
 
 The coordinator selects an appropriate route, specialized agents exchange task context, and independent checks provide evidence for release decisions. Parallel work is possible when dependencies allow it.
 
@@ -97,27 +65,7 @@ Agent Relay separates a role from its execution backend. A common adapter contra
 
 
 
-```mermaid
-flowchart TB
-    UI["IDE / browser dashboard"] --> CORE["Orchestration core"]
-    CORE --> PROFILES["Role profiles & permissions"]
-    PROFILES --> AD["Common adapter contract"]
-    AD --> C["Codex"]
-    AD --> CL["Claude Code"]
-    AD --> S["Local / hosted AI"]
-    AD --> MORE["Other providers"]
-    CORE --> DB["Local history & memory"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class UI,CORE mint
-    class PROFILES,AD blue
-    class C,CL,S,MORE purple
-    class DB gold
-```
+<p align="center"><img src="relay-providers-en.png" width="740" alt="Core, role profiles and a shared adapter contract; Codex, Claude Code, local or hosted AI and other providers." /></p>
 
 
 <details>
@@ -144,33 +92,7 @@ The main workstation runs tasks in Android Studio. A second computer opens the A
 
 
 
-```mermaid
-flowchart TB
-    subgraph MAIN["PC 1 · Development workstation"]
-        K["Android Studio / Agent Relay"]
-        K --> O["Queue, agents, memory"]
-        O --> G["Worktree / Gradle / Git"]
-        O --> P["AI provider & GitLab"]
-    end
-    subgraph SECOND["PC 2 · Control station"]
-        B["Standard browser"]
-        B --> V["Status, tasks, feedback"]
-    end
-    B <-->|"Secure LAN connection"| K
-    K --> A["Local MR approval"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class K,O mint
-    class G,P blue
-    class B,V purple
-    class A gold
-    style MAIN fill:#102a2b,stroke:#57dfbc,color:#ffffff
-    style SECOND fill:#20223b,stroke:#c7a6ff,color:#ffffff
-```
+<p align="center"><img src="relay-remote-en.png" width="740" alt="Main PC with Android Studio, agents, Git and local approval; second PC with browser dashboard over LAN." /></p>
 
 
 <details>
@@ -296,52 +218,13 @@ Explore the functional areas of Agent Relay. Expand any topic to see scenarios a
 
 
 
-```mermaid
-flowchart TB
-    A["Task & criteria"] --> B["Agent · current stage"]
-    B --> C["Version, decisions, evidence"]
-    C --> D["Handoff to next agent"]
-    B -.->|"Failure / quota"| E["Checkpoint"]
-    E --> F["Reconcile files & operations"]
-    F --> G{"Owner decision"}
-    G -->|"Resume / change profile"| B
-    G -->|"Finish"| H["Report"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class A,B,D mint
-    class C,F blue
-    class E purple
-    class G,H gold
-```
+<p align="center"><img src="relay-context-en.gif" width="740" alt="Versioned context handoffs; a failure leads to a checkpoint, reconciliation and explicit owner decision to resume or report." /></p>
 
 ### From UI feedback to a verified screen
 
 
 
-```mermaid
-flowchart TB
-    REF["Reference & UI states"] --> DEV["Implementation"]
-    DEV --> CAP["Current candidate screenshot"]
-    CAP --> REV{"Visual acceptance"}
-    REV -->|"Changes requested"| NOTE["Annotations & feedback"] --> DEV
-    REV -->|"Accepted"| QA["Tests & independent review"]
-    QA --> MR["MR decision"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class REF,CAP blue
-    class DEV purple
-    class REV,MR gold
-    class NOTE pink
-    class QA mint
-```
+<p align="center"><img src="relay-visual-en.png" width="740" alt="Reference, implementation, candidate screenshot, visual acceptance; feedback returns to rework and accepted UI still requires QA, review, and MR decision." /></p>
 
 ### Release gates
 
@@ -349,28 +232,7 @@ A convincing model response is not a successful check. Merge eligibility must re
 
 
 
-```mermaid
-flowchart TB
-    A["Candidate version"] --> T{"Mandatory tests"}
-    T -->|"Pass"| R{"Independent review"}
-    T -->|"Failure"| F["Rework / new version"] --> A
-    R -->|"Blocking finding"| F
-    R -->|"Accepted"| Q{"CI & UI acceptance"}
-    Q -->|"Passed / applicable"| H{"Manual MR approval"}
-    Q -->|"Not ready"| F
-    H -->|"Approved"| M["Recheck version & merge"]
-    H -->|"Rejected"| F
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class A,M mint
-    class T,Q orange
-    class R,F pink
-    class H gold
-```
+<p align="center"><img src="relay-gates-en.png" width="740" alt="Candidate version, mandatory tests, independent review, CI and UI, manual approval, version recheck and merge. Blockers return the task for rework." /></p>
 
 ## Roadmap
 

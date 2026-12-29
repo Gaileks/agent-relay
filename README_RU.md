@@ -26,39 +26,7 @@
 
 ## Как работает Agent Relay
 
-```mermaid
-flowchart TB
-    subgraph PLAN["Планирование"]
-        direction LR
-        Goal["Задача и критерии"] --> C["Координатор"] --> A["Архитектор"]
-    end
-    subgraph BUILD["Разработка и проверка"]
-        direction LR
-        D["Разработчик"] --> T["Тестировщик"] --> R["Ревьюер"]
-    end
-    subgraph RELEASE["Решение о релизе"]
-        direction LR
-        M["Release Manager"] --> H["Одобрение человеком"] --> S["Слияние / релиз"]
-    end
-    PLAN --> BUILD --> RELEASE
-    classDef c fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef a fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef d fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef t fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef r fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef m fill:#403421,stroke:#ffd27b,color:#ffffff
-    classDef h fill:#25364c,stroke:#a8c9ff,color:#ffffff
-    class C,S c
-    class A a
-    class D d
-    class T t
-    class R r
-    class M m
-    class Goal,H h
-    style PLAN fill:#edf6f1,stroke:#57dfbc,color:#15352e
-    style BUILD fill:#edf2fa,stroke:#85b4ff,color:#172d47
-    style RELEASE fill:#fff5e2,stroke:#ffd27b,color:#403421
-```
+<p align="center"><img src="relay-flow-ru.gif" width="740" alt="Маршрут: задача → координатор → архитектор → разработчик → тестировщик → ревьюер → Release Manager → слияние после одобрения человека." /></p>
 
 Координатор подбирает маршрут, специализированные агенты обмениваются контекстом, а независимые проверки становятся основанием для решения о релизе. Если зависимости позволяют, этапы могут идти параллельно.
 
@@ -97,27 +65,7 @@ Agent Relay отделяет роль от способа исполнения. 
 
 
 
-```mermaid
-flowchart TB
-    UI["Панель IDE / браузер"] --> CORE["Ядро оркестрации"]
-    CORE --> PROFILES["Профили ролей и права"]
-    PROFILES --> AD["Единый контракт адаптеров"]
-    AD --> C["Codex"]
-    AD --> CL["Claude Code"]
-    AD --> S["Локальный / серверный ИИ"]
-    AD --> MORE["Другие провайдеры"]
-    CORE --> DB["Локальная история и память"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class UI,CORE mint
-    class PROFILES,AD blue
-    class C,CL,S,MORE purple
-    class DB gold
-```
+<p align="center"><img src="relay-providers-ru.png" width="740" alt="Ядро, профили ролей и единый контракт адаптеров; Codex, Claude Code, локальный или серверный ИИ и другие провайдеры." /></p>
 
 
 <details>
@@ -144,33 +92,7 @@ flowchart TB
 
 
 
-```mermaid
-flowchart TB
-    subgraph MAIN["ПК 1 · Рабочая станция"]
-        K["Android Studio / Agent Relay"]
-        K --> O["Очередь, агенты, память"]
-        O --> G["Рабочее дерево / Gradle / Git"]
-        O --> P["AI-провайдер и GitLab"]
-    end
-    subgraph SECOND["ПК 2 · Панель управления"]
-        B["Обычный браузер"]
-        B --> V["Статусы, задачи, замечания"]
-    end
-    B <-->|"Защищённое LAN-подключение"| K
-    K --> A["Локальное одобрение MR"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class K,O mint
-    class G,P blue
-    class B,V purple
-    class A gold
-    style MAIN fill:#102a2b,stroke:#57dfbc,color:#ffffff
-    style SECOND fill:#20223b,stroke:#c7a6ff,color:#ffffff
-```
+<p align="center"><img src="relay-remote-ru.png" width="740" alt="Рабочий ПК с Android Studio, агентами, Git и локальным апрувом; второй ПК с браузерной панелью через локальную сеть." /></p>
 
 
 <details>
@@ -296,52 +218,13 @@ flowchart TB
 
 
 
-```mermaid
-flowchart TB
-    A["Задача и критерии"] --> B["Агент · текущий этап"]
-    B --> C["Версия, решения, доказательства"]
-    C --> D["Пакет следующему агенту"]
-    B -.->|"Сбой / лимит"| E["Контрольная точка"]
-    E --> F["Сверка файлов и операций"]
-    F --> G{"Решение владельца"}
-    G -->|"Продолжить / сменить профиль"| B
-    G -->|"Завершить"| H["Отчёт"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class A,B,D mint
-    class C,F blue
-    class E purple
-    class G,H gold
-```
+<p align="center"><img src="relay-context-ru.gif" width="740" alt="Контекст передаётся по версии; при сбое создаётся контрольная точка, затем сверка и явное решение владельца о продолжении или отчёте." /></p>
 
 ### От замечания к проверенному экрану
 
 
 
-```mermaid
-flowchart TB
-    REF["Эталон и состояния UI"] --> DEV["Реализация"]
-    DEV --> CAP["Кадр текущей версии"]
-    CAP --> REV{"Визуальная приёмка"}
-    REV -->|"Нужны правки"| NOTE["Метки и пакет замечаний"] --> DEV
-    REV -->|"Подтверждено"| QA["Тесты и независимое ревью"]
-    QA --> MR["Решение по MR"]
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class REF,CAP blue
-    class DEV purple
-    class REV,MR gold
-    class NOTE pink
-    class QA mint
-```
+<p align="center"><img src="relay-visual-ru.png" width="740" alt="Референс, реализация, кадр кандидата, визуальная приёмка; замечания возвращаются на доработку; после приёмки нужны QA, ревью и решение MR." /></p>
 
 ### Допуск к слиянию
 
@@ -349,28 +232,7 @@ flowchart TB
 
 
 
-```mermaid
-flowchart TB
-    A["Версия изменений"] --> T{"Обязательные тесты"}
-    T -->|"Успех"| R{"Независимое ревью"}
-    T -->|"Сбой"| F["Доработка / новая версия"] --> A
-    R -->|"Блокирующее замечание"| F
-    R -->|"Принято"| Q{"CI и UI-приёмка"}
-    Q -->|"Успех / применимо"| H{"Ручной апрув MR"}
-    Q -->|"Не готово"| F
-    H -->|"Подтверждено"| M["Сверка версии и слияние"]
-    H -->|"Отказ"| F
-    classDef mint fill:#163b35,stroke:#57dfbc,color:#ffffff
-    classDef blue fill:#172d47,stroke:#85b4ff,color:#ffffff
-    classDef purple fill:#302342,stroke:#c7a6ff,color:#ffffff
-    classDef orange fill:#453021,stroke:#ffa66e,color:#ffffff
-    classDef pink fill:#412338,stroke:#ff98c8,color:#ffffff
-    classDef gold fill:#403421,stroke:#ffd27b,color:#ffffff
-    class A,M mint
-    class T,Q orange
-    class R,F pink
-    class H gold
-```
+<p align="center"><img src="relay-gates-ru.png" width="740" alt="Версия кандидата, обязательные тесты, независимое ревью, CI и UI, ручное одобрение, повторная сверка и слияние. Блокировки возвращают задачу на доработку." /></p>
 
 ## План развития
 
