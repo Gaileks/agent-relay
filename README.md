@@ -33,7 +33,6 @@ flowchart TB
         M["Release Manager"] --> H["Human approval"] --> S["Merge / release"]
     end
     PLAN --> BUILD --> RELEASE
-    RELEASE -.->|Revision needed| PLAN
     classDef c fill:#163b35,stroke:#57dfbc,color:#ffffff
     classDef a fill:#172d47,stroke:#85b4ff,color:#ffffff
     classDef d fill:#302342,stroke:#c7a6ff,color:#ffffff
@@ -48,6 +47,9 @@ flowchart TB
     class R r
     class M m
     class Goal,H h
+    style PLAN fill:#edf6f1,stroke:#57dfbc,color:#15352e
+    style BUILD fill:#edf2fa,stroke:#85b4ff,color:#172d47
+    style RELEASE fill:#fff5e2,stroke:#ffd27b,color:#403421
 ```
 
 The coordinator selects an appropriate route, specialized agents exchange task context, and independent checks provide evidence for release decisions. Parallel work is possible when dependencies allow it.
